@@ -35,6 +35,17 @@ String de conexión: `postgresql://f1:f1@localhost:5432/f1_data` (o los valores 
 
 Para bajarlo y borrar los datos: `docker compose down -v`.
 
-## Próximos pasos
+## Cargar los datos
 
-- Script de extracción (Python) que descargue de OpenF1 y llene estas tablas.
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# carga completa (default: 2023 2024 2025 2026)
+.venv/bin/python scripts/load_openf1.py
+
+# o un solo meeting, útil para probar
+.venv/bin/python scripts/load_openf1.py --meeting-key 1229
+```
+
+El script es re-ejecutable: hace upsert en `circuits`/`meetings`/`sessions` y reemplaza por completo `weather_readings`/`track_conditions` de cada sesión que procesa.
