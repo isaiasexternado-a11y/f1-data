@@ -14,6 +14,27 @@ Ver [`schema/schema.sql`](schema/schema.sql) para el DDL en PostgreSQL, o abrir 
 
 Fuente de los datos: endpoints `/meetings`, `/sessions`, `/weather` y `/race_control` de `api.openf1.org`.
 
+## Levantar Postgres en local
+
+Requiere Docker y Docker Compose instalados.
+
+```bash
+cp .env.example .env   # opcional, ajustá las credenciales si querés
+docker compose up -d
+```
+
+Esto levanta un contenedor `postgres:16-alpine` en `localhost:5432` y crea las 5 tablas automáticamente a partir de `schema/schema.sql` la primera vez que se inicializa el volumen.
+
+Conectarse con psql:
+
+```bash
+docker compose exec postgres psql -U f1 -d f1_data
+```
+
+String de conexión: `postgresql://f1:f1@localhost:5432/f1_data` (o los valores que hayas puesto en `.env`).
+
+Para bajarlo y borrar los datos: `docker compose down -v`.
+
 ## Próximos pasos
 
 - Script de extracción (Python) que descargue de OpenF1 y llene estas tablas.
