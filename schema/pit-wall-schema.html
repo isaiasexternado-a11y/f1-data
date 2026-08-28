@@ -1,0 +1,529 @@
+<title>Pit Wall Schema</title>
+<style>
+  :root {
+    --ink: #10151A;
+    --ink-muted: #4B5658;
+    --paper: #EDF1F0;
+    --surface: #FFFFFF;
+    --line: #CBD4D3;
+    --grid: rgba(16,21,26,0.045);
+    --accent-hot: #C9501E;
+    --accent-cool: #0E7B82;
+    --code-bg: #E4E9E7;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #E7EDEC;
+      --ink-muted: #94A3A3;
+      --paper: #0B1013;
+      --surface: #131A1D;
+      --line: #263133;
+      --grid: rgba(231,237,236,0.05);
+      --accent-hot: #FF9152;
+      --accent-cool: #3FD0DE;
+      --code-bg: #0F1518;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ink: #E7EDEC;
+    --ink-muted: #94A3A3;
+    --paper: #0B1013;
+    --surface: #131A1D;
+    --line: #263133;
+    --grid: rgba(231,237,236,0.05);
+    --accent-hot: #FF9152;
+    --accent-cool: #3FD0DE;
+    --code-bg: #0F1518;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background:
+      repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 28px),
+      repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 28px),
+      var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  .sheet {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 72px) clamp(18px, 4vw, 32px) 64px;
+  }
+
+  /* ---- masthead ---- */
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0.5rem 0 0.9rem;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+
+  .dek {
+    max-width: 62ch;
+    color: var(--ink-muted);
+    font-size: 1.05rem;
+  }
+
+  .masthead {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+    margin-bottom: 40px;
+  }
+
+  /* ---- section headers ---- */
+  h2 {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+  }
+
+  h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  section { margin-bottom: 52px; }
+
+  /* ---- diagram ---- */
+  figure {
+    margin: 0;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: clamp(10px, 2vw, 24px);
+  }
+
+  figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  figcaption {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    padding: 12px 4px 0;
+  }
+
+  .box-title { font-weight: 700; font-size: 14px; }
+  .box-field { font-size: 11.5px; fill: var(--ink-muted); }
+  .rel-label { font-size: 11px; fill: var(--ink-muted); }
+  .box-dim rect { fill: var(--surface); stroke: var(--line); stroke-width: 1.4; }
+  .box-dim text.box-title { fill: var(--ink); }
+  .box-hot rect { fill: var(--surface); stroke: var(--accent-hot); stroke-width: 2; }
+  .box-hot text.box-title { fill: var(--accent-hot); }
+  .box-cool rect { fill: var(--surface); stroke: var(--accent-cool); stroke-width: 2; }
+  .box-cool text.box-title { fill: var(--accent-cool); }
+  .rel-line { stroke: var(--ink-muted); stroke-width: 1.3; fill: none; }
+
+  /* ---- table cards ---- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line);
+  }
+  .card.hot { border-left-color: var(--accent-hot); }
+  .card.cool { border-left-color: var(--accent-cool); }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px 10px;
+  }
+
+  .card-head .name {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .card.hot .tag { color: var(--accent-hot); }
+  .card.cool .tag { color: var(--accent-cool); }
+
+  .card-scroll { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  table td, table th {
+    padding: 6px 16px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  thead th {
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+
+  tbody td.field { font-weight: 600; }
+  tbody td.type { color: var(--ink-muted); }
+  tbody td.note {
+    color: var(--ink-muted);
+    white-space: normal;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  tbody tr:not(:last-child) td { border-bottom: 1px solid var(--grid); }
+
+  .pk { color: var(--ink); font-weight: 700; }
+
+  /* ---- notes ---- */
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .note h3 {
+    font-size: 0.95rem;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+
+  .note p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+  }
+
+  /* ---- code block ---- */
+  .code-wrap {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    overflow-x: auto;
+  }
+
+  pre {
+    margin: 0;
+    padding: 20px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .kw { color: var(--accent-cool); }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+</style>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="eyebrow">Modelo entidad–relación · datos de Fórmula 1</div>
+    <h1>Pit Wall Schema</h1>
+    <p class="dek">Cinco tablas para capturar clima y condiciones de pista por sesión de F1, normalizadas a partir de los feeds públicos de OpenF1 (<span class="mono">/meetings</span>, <span class="mono">/sessions</span>, <span class="mono">/weather</span>, <span class="mono">/race_control</span>).</p>
+  </header>
+
+  <section>
+    <h2>Diagrama</h2>
+    <figure>
+      <svg viewBox="0 0 920 570" role="img" aria-label="Circuits se relaciona uno a muchos con meetings, meetings uno a muchos con sessions, y sessions se ramifica uno a muchos hacia weather_readings y hacia track_conditions.">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <polygon points="0 0, 7 3, 0 6" fill="currentColor" style="fill:var(--ink-muted)"/>
+          </marker>
+        </defs>
+
+        <!-- relationship lines -->
+        <line class="rel-line" x1="460" y1="100" x2="460" y2="158" marker-end="url(#arrow)"/>
+        <text class="rel-label mono" x="472" y="134">1—N</text>
+
+        <line class="rel-line" x1="460" y1="236" x2="460" y2="294" marker-end="url(#arrow)"/>
+        <text class="rel-label mono" x="472" y="270">1—N</text>
+
+        <line class="rel-line" x1="430" y1="372" x2="240" y2="438" marker-end="url(#arrow)"/>
+        <text class="rel-label mono" x="300" y="398">1—N</text>
+
+        <line class="rel-line" x1="490" y1="372" x2="670" y2="438" marker-end="url(#arrow)"/>
+        <text class="rel-label mono" x="560" y="398">1—N</text>
+
+        <!-- circuits -->
+        <g class="box-dim">
+          <rect x="360" y="24" width="200" height="76"/>
+          <text class="box-title mono" x="376" y="50">circuits</text>
+          <text class="box-field mono" x="376" y="70">PK circuit_key</text>
+          <text class="box-field mono" x="376" y="86">dimension · sede</text>
+        </g>
+
+        <!-- meetings -->
+        <g class="box-dim">
+          <rect x="360" y="160" width="200" height="76"/>
+          <text class="box-title mono" x="376" y="186">meetings</text>
+          <text class="box-field mono" x="376" y="206">PK meeting_key</text>
+          <text class="box-field mono" x="376" y="222">FK circuit_key</text>
+        </g>
+
+        <!-- sessions -->
+        <g class="box-dim">
+          <rect x="360" y="296" width="200" height="76"/>
+          <text class="box-title mono" x="376" y="322">sessions</text>
+          <text class="box-field mono" x="376" y="342">PK session_key</text>
+          <text class="box-field mono" x="376" y="358">FK meeting_key</text>
+        </g>
+
+        <!-- weather_readings -->
+        <g class="box-hot">
+          <rect x="90" y="438" width="240" height="100"/>
+          <text class="box-title mono" x="106" y="464">weather_readings</text>
+          <text class="box-field mono" x="106" y="484">PK id</text>
+          <text class="box-field mono" x="106" y="500">FK session_key</text>
+          <text class="box-field mono" x="106" y="519">fact · serie continua</text>
+        </g>
+
+        <!-- track_conditions -->
+        <g class="box-cool">
+          <rect x="590" y="438" width="240" height="100"/>
+          <text class="box-title mono" x="606" y="464">track_conditions</text>
+          <text class="box-field mono" x="606" y="484">PK id</text>
+          <text class="box-field mono" x="606" y="500">FK session_key</text>
+          <text class="box-field mono" x="606" y="519">fact · eventos discretos</text>
+        </g>
+      </svg>
+      <figcaption>circuits → meetings → sessions forman la jerarquía de un fin de semana de carrera; sessions se ramifica hacia dos tablas de hechos con distinta granularidad: lecturas de clima cada ~60s y eventos de pista (banderas, safety car) cada vez que ocurren.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Tablas</h2>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-head"><span class="name mono">circuits</span><span class="tag">dimension</span></div>
+        <div class="card-scroll">
+          <table>
+            <thead><tr><th>campo</th><th>tipo</th><th>nota</th></tr></thead>
+            <tbody>
+              <tr><td class="field pk mono">circuit_key</td><td class="type mono">INTEGER</td><td class="note">PK</td></tr>
+              <tr><td class="field mono">circuit_short_name</td><td class="type mono">TEXT</td><td class="note">ej. "Suzuka"</td></tr>
+              <tr><td class="field mono">location</td><td class="type mono">TEXT</td><td class="note"></td></tr>
+              <tr><td class="field mono">country_name</td><td class="type mono">TEXT</td><td class="note"></td></tr>
+              <tr><td class="field mono">country_code</td><td class="type mono">CHAR(3)</td><td class="note">ISO 3166</td></tr>
+              <tr><td class="field mono">circuit_type</td><td class="type mono">TEXT</td><td class="note">permanent / street</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="name mono">meetings</span><span class="tag">dimension</span></div>
+        <div class="card-scroll">
+          <table>
+            <thead><tr><th>campo</th><th>tipo</th><th>nota</th></tr></thead>
+            <tbody>
+              <tr><td class="field pk mono">meeting_key</td><td class="type mono">INTEGER</td><td class="note">PK</td></tr>
+              <tr><td class="field mono">circuit_key</td><td class="type mono">INTEGER</td><td class="note">FK → circuits</td></tr>
+              <tr><td class="field mono">meeting_name</td><td class="type mono">TEXT</td><td class="note">"Bahrain Grand Prix"</td></tr>
+              <tr><td class="field mono">meeting_official_name</td><td class="type mono">TEXT</td><td class="note"></td></tr>
+              <tr><td class="field mono">year</td><td class="type mono">SMALLINT</td><td class="note"></td></tr>
+              <tr><td class="field mono">date_start</td><td class="type mono">TIMESTAMPTZ</td><td class="note"></td></tr>
+              <tr><td class="field mono">date_end</td><td class="type mono">TIMESTAMPTZ</td><td class="note"></td></tr>
+              <tr><td class="field mono">gmt_offset</td><td class="type mono">INTERVAL</td><td class="note">huso horario local</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="name mono">sessions</span><span class="tag">dimension</span></div>
+        <div class="card-scroll">
+          <table>
+            <thead><tr><th>campo</th><th>tipo</th><th>nota</th></tr></thead>
+            <tbody>
+              <tr><td class="field pk mono">session_key</td><td class="type mono">INTEGER</td><td class="note">PK</td></tr>
+              <tr><td class="field mono">meeting_key</td><td class="type mono">INTEGER</td><td class="note">FK → meetings</td></tr>
+              <tr><td class="field mono">session_type</td><td class="type mono">TEXT</td><td class="note">Practice / Qualifying / Race</td></tr>
+              <tr><td class="field mono">session_name</td><td class="type mono">TEXT</td><td class="note">"Race", "Sprint"…</td></tr>
+              <tr><td class="field mono">date_start</td><td class="type mono">TIMESTAMPTZ</td><td class="note"></td></tr>
+              <tr><td class="field mono">date_end</td><td class="type mono">TIMESTAMPTZ</td><td class="note"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card hot">
+        <div class="card-head"><span class="name mono">weather_readings</span><span class="tag">fact · time series</span></div>
+        <div class="card-scroll">
+          <table>
+            <thead><tr><th>campo</th><th>tipo</th><th>nota</th></tr></thead>
+            <tbody>
+              <tr><td class="field pk mono">id</td><td class="type mono">BIGSERIAL</td><td class="note">PK</td></tr>
+              <tr><td class="field mono">session_key</td><td class="type mono">INTEGER</td><td class="note">FK → sessions</td></tr>
+              <tr><td class="field mono">recorded_at</td><td class="type mono">TIMESTAMPTZ</td><td class="note">~1 fila/min</td></tr>
+              <tr><td class="field mono">air_temperature</td><td class="type mono">NUMERIC(4,1)</td><td class="note">°C</td></tr>
+              <tr><td class="field mono">track_temperature</td><td class="type mono">NUMERIC(4,1)</td><td class="note">°C</td></tr>
+              <tr><td class="field mono">humidity</td><td class="type mono">NUMERIC(4,1)</td><td class="note">%</td></tr>
+              <tr><td class="field mono">pressure</td><td class="type mono">NUMERIC(6,1)</td><td class="note">mbar</td></tr>
+              <tr><td class="field mono">wind_speed</td><td class="type mono">NUMERIC(4,1)</td><td class="note">m/s</td></tr>
+              <tr><td class="field mono">wind_direction</td><td class="type mono">SMALLINT</td><td class="note">grados</td></tr>
+              <tr><td class="field mono">rainfall</td><td class="type mono">BOOLEAN</td><td class="note"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card cool">
+        <div class="card-head"><span class="name mono">track_conditions</span><span class="tag">fact · event log</span></div>
+        <div class="card-scroll">
+          <table>
+            <thead><tr><th>campo</th><th>tipo</th><th>nota</th></tr></thead>
+            <tbody>
+              <tr><td class="field pk mono">id</td><td class="type mono">BIGSERIAL</td><td class="note">PK</td></tr>
+              <tr><td class="field mono">session_key</td><td class="type mono">INTEGER</td><td class="note">FK → sessions</td></tr>
+              <tr><td class="field mono">recorded_at</td><td class="type mono">TIMESTAMPTZ</td><td class="note"></td></tr>
+              <tr><td class="field mono">category</td><td class="type mono">TEXT</td><td class="note">Flag / SafetyCar / Drs…</td></tr>
+              <tr><td class="field mono">flag</td><td class="type mono">TEXT</td><td class="note">GREEN/YELLOW/RED… (nullable)</td></tr>
+              <tr><td class="field mono">scope</td><td class="type mono">TEXT</td><td class="note">Track/Sector/Driver (nullable)</td></tr>
+              <tr><td class="field mono">sector</td><td class="type mono">SMALLINT</td><td class="note">nullable</td></tr>
+              <tr><td class="field mono">lap_number</td><td class="type mono">INTEGER</td><td class="note">nullable</td></tr>
+              <tr><td class="field mono">driver_number</td><td class="type mono">SMALLINT</td><td class="note">nullable</td></tr>
+              <tr><td class="field mono">message</td><td class="type mono">TEXT</td><td class="note">texto libre del race control</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Decisiones de diseño</h2>
+    <div class="notes">
+      <div class="note">
+        <h3>Por qué dos tablas de hechos</h3>
+        <p>El clima llega como muestreo continuo (~cada minuto, siempre presente) mientras que las condiciones de pista son eventos discretos que solo existen cuando ocurren (bandera amarilla, safety car). Mezclarlas en una tabla obligaría a NULLs constantes en un lado o al otro — mejor grano separado.</p>
+      </div>
+      <div class="note">
+        <h3>Por qué circuits aparte de meetings</h3>
+        <p>Un mismo circuito (ej. Silverstone) organiza un meeting por año. Separarlo evita repetir país, tipo de trazado y ubicación en cada fila de meetings y permite comparar clima histórico por circuito.</p>
+      </div>
+      <div class="note">
+        <h3>Grano e índices</h3>
+        <p>Ambas tablas de hechos se consultan casi siempre por sesión + rango de tiempo, de ahí el índice compuesto <span class="mono">(session_key, recorded_at)</span> en las dos.</p>
+      </div>
+      <div class="note">
+        <h3>Origen de los datos</h3>
+        <p>Mapea 1:1 con los endpoints de OpenF1: <span class="mono">/meetings</span>, <span class="mono">/sessions</span>, <span class="mono">/weather</span> y <span class="mono">/race_control</span> (filtrado a eventos de tipo Flag / SafetyCar / Drs).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>DDL · PostgreSQL</h2>
+    <div class="code-wrap"><pre><span class="kw">CREATE TABLE</span> circuits (
+    circuit_key         INTEGER PRIMARY KEY,
+    circuit_short_name  TEXT NOT NULL,
+    location            TEXT NOT NULL,
+    country_name        TEXT NOT NULL,
+    country_code        CHAR(3) NOT NULL,
+    circuit_type        TEXT
+);
+
+<span class="kw">CREATE TABLE</span> meetings (
+    meeting_key            INTEGER PRIMARY KEY,
+    circuit_key            INTEGER NOT NULL REFERENCES circuits(circuit_key),
+    meeting_name           TEXT NOT NULL,
+    meeting_official_name  TEXT,
+    year                   SMALLINT NOT NULL,
+    date_start             TIMESTAMPTZ NOT NULL,
+    date_end               TIMESTAMPTZ NOT NULL,
+    gmt_offset             INTERVAL
+);
+
+<span class="kw">CREATE TABLE</span> sessions (
+    session_key   INTEGER PRIMARY KEY,
+    meeting_key   INTEGER NOT NULL REFERENCES meetings(meeting_key),
+    session_type  TEXT NOT NULL,
+    session_name  TEXT NOT NULL,
+    date_start    TIMESTAMPTZ NOT NULL,
+    date_end      TIMESTAMPTZ NOT NULL
+);
+
+<span class="kw">CREATE TABLE</span> weather_readings (
+    id                  BIGSERIAL PRIMARY KEY,
+    session_key         INTEGER NOT NULL REFERENCES sessions(session_key),
+    recorded_at         TIMESTAMPTZ NOT NULL,
+    air_temperature     NUMERIC(4,1),
+    track_temperature   NUMERIC(4,1),
+    humidity            NUMERIC(4,1),
+    pressure            NUMERIC(6,1),
+    wind_speed          NUMERIC(4,1),
+    wind_direction      SMALLINT,
+    rainfall            BOOLEAN
+);
+<span class="kw">CREATE INDEX</span> idx_weather_session_time
+    <span class="kw">ON</span> weather_readings (session_key, recorded_at);
+
+<span class="kw">CREATE TABLE</span> track_conditions (
+    id             BIGSERIAL PRIMARY KEY,
+    session_key    INTEGER NOT NULL REFERENCES sessions(session_key),
+    recorded_at    TIMESTAMPTZ NOT NULL,
+    category       TEXT NOT NULL,
+    flag           TEXT,
+    scope          TEXT,
+    sector         SMALLINT,
+    lap_number     INTEGER,
+    driver_number  SMALLINT,
+    message        TEXT
+);
+<span class="kw">CREATE INDEX</span> idx_track_conditions_session_time
+    <span class="kw">ON</span> track_conditions (session_key, recorded_at);</pre></div>
+  </section>
+
+  <footer>Fuente de datos: OpenF1 API (api.openf1.org) · confirmado contra <span class="mono">/weather</span> y <span class="mono">/race_control</span> el 2026-08-28.</footer>
+
+</div>
